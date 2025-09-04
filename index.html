@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the magnificent DDDOMPREH Waterfall - a stunning natural wonder in Ghana's Eastern Region.">
+    <title>DDDOMPREH Waterfall - Natural Wonder of Ghana</title>
+    <style>
+        :root {
+            --primary-blue: #0984e3;
+            --light-blue: #74b9ff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --border-gray: #ecf0f1;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.2);
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+            --gradient-highlight: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            --gradient-bg: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px;
+            text-decoration: none;
+            z-index: 1000;
+            border-radius: 4px;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-bg);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--primary-blue);
+            text-shadow: 2px 2px 4px var(--shadow-light);
+            border-bottom: 4px solid var(--light-blue);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+        
+        .image-section {
+            margin: 3rem 0;
+        }
+        
+        .image-container {
+            position: relative;
+            text-align: center;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px var(--shadow-dark);
+            background: var(--white);
+            padding: 10px;
+        }
+        
+        .waterfall-img {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .waterfall-img:hover {
+            transform: scale(1.03);
+            filter: brightness(1.05);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .image-container:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .content-section {
+            margin: 3rem 0;
+        }
+        
+        .description {
+            font-size: 1.15rem;
+            text-align: justify;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-left: 6px solid var(--light-blue);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            position: relative;
+        }
+        
+        .description::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--light-blue);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .description p {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .description p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .highlight {
+            background: var(--gradient-highlight);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px var(--shadow-light);
+            transition: transform 0.2s ease;
+        }
+        
+        .highlight:hover {
+            transform: translateY(-1px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--light-blue);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border-gray);
+        }
+        
+        .photo-credit {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            padding: 1.5rem;
+            background: var(--border-gray);
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .photo-credit::before {
+            content: '📸';
+            margin-right: 0.5rem;
+        }
+        
+        .btn-explore {
+            display: inline-block;
+            background: var(--gradient-bg);
+            color: var(--white);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            margin-top: 1rem;
+        }
+        
+        .btn-explore:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+            filter: brightness(1.1);
+        }
+        
+        .btn-explore:focus {
+            outline: 3px solid var(--light-blue);
+            outline-offset: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+            
+            .description {
+                font-size: 1rem;
+                padding: 1.5rem;
+                text-align: left;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-overlay {
+                position: static;
+                opacity: 1;
+                background: var(--light-gray);
+                color: var(--text-dark);
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        @media print {
+            body {
+                background: var(--white);
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+                padding: 1rem;
+            }
+            
+            .btn-explore {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <header>
+            <h1 id="main-heading">DDDOMPREH Waterfall</h1>
+            <p class="subtitle">A Natural Wonder in Ghana's Eastern Region</p>
+        </header>
+        
+        <main id="main-content">
+            <section class="image-section" aria-labelledby="image-heading">
+                <h2 id="image-heading" class="sr-only">Waterfall Image</h2>
+                <div class="image-container">
+                    <img src="https://replit.com/cdn-cgi/image/width=128,quality=80,format=auto/https://storage.googleapis.com/replit/images/1754965253664_09e5df6d9181ba76508c10a52d7eecb6.jpeg" 
+                         class="waterfall-img" 
+                         alt="Spectacular view of DDDOMPREH Waterfall cascading down rocky cliffs"
+                         loading="lazy">
+                    <div class="image-overlay" aria-hidden="true">
+                        <p><strong>DDDOMPREH Waterfall</strong> - Experience the power of nature</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="content-section" aria-labelledby="about-heading">
+                <h2 id="about-heading" class="sr-only">About the Waterfall</h2>
+                <div class="description">
+                    <p>Daniel Dompreh is one of the <span class="highlight">most spectacular waterfalls in Ghana</span>. Located in the Eastern Region right by Route N4 and the road that leads to Kumasi from Accra, this magnificent natural wonder drops an impressive <span class="highlight">60 meters (197 feet)</span>.</p>
+                    
+                    <p>One of the most fascinating aspects of DDDOMPREH is that visitors can <span class="highlight">walk behind the waterfall</span> into a small cave, offering a unique perspective and an unforgettable experience of nature's raw power and beauty.</p>
+                    
+                    <p>The waterfall is surrounded by lush tropical vegetation and offers excellent opportunities for photography, hiking, and nature appreciation.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">60m</span>
+                        <div class="stat-label">Height</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Year-round</span>
+                        <div class="stat-label">Accessibility</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Cave</span>
+                        <div class="stat-label">Behind Falls</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="#" class="btn-explore" role="button" aria-label="Learn more about visiting DDDOMPREH Waterfall">
+                        Explore More
+                    </a>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="photo-credit">
+                Photo by Daniel Dompreh
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
